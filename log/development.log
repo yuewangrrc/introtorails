@@ -1,0 +1,941 @@
+  [1m[35m (7.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='RailsProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-07-23 15:56:16.415291', '2025-07-23 15:56:16.415293') RETURNING "key" /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsProject'*/[0m
+Migrating to DeviseCreateUsers (20250723155415)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar DEFAULT '' NOT NULL, "email" varchar DEFAULT '' NOT NULL, "encrypted_password" varchar DEFAULT '' NOT NULL, "reset_password_token" varchar, "reset_password_sent_at" datetime(6), "remember_created_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token") /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250723155415') RETURNING "version" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+Migrating to CreateCategories (20250723155427)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE TABLE "categories" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250723155427') RETURNING "version" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+Migrating to CreateProducts (20250723155434)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "price" decimal, "description" text, "size" varchar, "stock" integer, "image_url" varchar, "category_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_fb915499a4"
+FOREIGN KEY ("category_id")
+  REFERENCES "categories" ("id")
+) /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_products_on_category_id" ON "products" ("category_id") /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250723155434') RETURNING "version" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+Migrating to CreateOrders (20250723155440)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE TABLE "orders" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "total_price" decimal, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f868b47f6a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_orders_on_user_id" ON "orders" ("user_id") /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250723155440') RETURNING "version" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+Migrating to CreateOrderItems (20250723155446)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "order_items" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "order_id" integer NOT NULL, "product_id" integer NOT NULL, "quantity" integer, "price" decimal, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_e3cb28f071"
+FOREIGN KEY ("order_id")
+  REFERENCES "orders" ("id")
+, CONSTRAINT "fk_rails_f1a29ddd47"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+) /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_order_id" ON "order_items" ("order_id") /*application='RailsProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_product_id" ON "order_items" ("product_id") /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250723155446') RETURNING "version" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.2ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.1ms)[0m  [1m[34mSELECT "orders".* FROM "orders" /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" /*application='RailsProject'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*application='RailsProject'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Women''s Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.2ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Women''s Swimwear', '2025-07-23 15:57:20.016194', '2025-07-23 15:57:20.016194') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (6.9ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Men''s Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Men''s Swimwear', '2025-07-23 15:57:20.029302', '2025-07-23 15:57:20.029302') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Kids'' Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Kids'' Swimwear', '2025-07-23 15:57:20.046375', '2025-07-23 15:57:20.046375') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.7ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Swimwear Accessories' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Swimwear Accessories', '2025-07-23 15:57:20.052136', '2025-07-23 15:57:20.052136') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'dusti.hartmann@lowe.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Wm Kuhn', 'dusti.hartmann@lowe.example', '$2a$12$N9Q8jYelKO9ifowYkRZ/9uDgRpwU6BmcCOkOuVjY.Wu9NV.akjZVu', NULL, NULL, NULL, '2025-07-23 15:57:21.523587', '2025-07-23 15:57:21.523587') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'oliver_gutkowski@windler.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Krystal Romaguera', 'oliver_gutkowski@windler.example', '$2a$12$.FGGUI58uxydmm9uDif83u55g/qyYtNN6qTSjIRu8HdKwiYwMu.Uu', NULL, NULL, NULL, '2025-07-23 15:57:21.732086', '2025-07-23 15:57:21.732086') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'alycia.ebert@moore-witting.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Coreen Ward II', 'alycia.ebert@moore-witting.example', '$2a$12$GgWhWfkqHQA8SOjxl2IbnOZfUR/J6stQlM/wOAecGy80RhoQxh0dW', NULL, NULL, NULL, '2025-07-23 15:57:21.940612', '2025-07-23 15:57:21.940612') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'antony_batz@toy.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Tonda White', 'antony_batz@toy.test', '$2a$12$1U6O/QI95xiPn8Wutae9V.r2r4WWxNze60eH3TopW4BeZMHHgo3pC', NULL, NULL, NULL, '2025-07-23 15:57:22.143843', '2025-07-23 15:57:22.143843') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'jule@legros.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Cyril Schimmel', 'jule@legros.test', '$2a$12$ZpxTWu/J.0pSkMjp3pIz3e1RLipmoJevAod.0J2jwD1VZYaa5kaDm', NULL, NULL, NULL, '2025-07-23 15:57:22.344334', '2025-07-23 15:57:22.344334') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'jonna@jerde.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Kiera Hudson', 'jonna@jerde.example', '$2a$12$UCYP6nLRqwqSITRXk.nOfudoDqJBfeBEJKkAfu.Pl3YEaax.sgLxi', NULL, NULL, NULL, '2025-07-23 15:57:22.547415', '2025-07-23 15:57:22.547415') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'ruben.ondricka@wisoky.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Maybell Wintheiser DVM', 'ruben.ondricka@wisoky.example', '$2a$12$0pLJPVnQtLwujOW5Fdwapuwu8.vaftE08I7wtBBLU3rfvV0i5tiOm', NULL, NULL, NULL, '2025-07-23 15:57:22.749897', '2025-07-23 15:57:22.749897') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'roselyn@nikolaus.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Horacio McDermott', 'roselyn@nikolaus.example', '$2a$12$4EjgyYPCkJQJaxg7SSw5Ieo.UnCZEiWk.ADJOPCR3pja22FVdbZgy', NULL, NULL, NULL, '2025-07-23 15:57:22.975105', '2025-07-23 15:57:22.975105') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'luigi@watsica.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Amb. Vincent Koepp', 'luigi@watsica.example', '$2a$12$gzh9EmJd5dBbyaGTp7WWgu3mxFkjbTjnlIQwStB0fe9eBTqXJM3Ne', NULL, NULL, NULL, '2025-07-23 15:57:23.196320', '2025-07-23 15:57:23.196320') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'cheryll@greenholt-schimmel.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Pennie Spinka', 'cheryll@greenholt-schimmel.test', '$2a$12$i4tLQThfzBBopd.lxJZnCOeaa2ct7XXwlWr9ZmUL6PG/bwikG//Wi', NULL, NULL, NULL, '2025-07-23 15:57:23.396826', '2025-07-23 15:57:23.396826') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 115.36, 'Eos eligendi et. Est quaerat numquam. Ut fuga est.', 'S', 6, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Classic+One-Piece+Swimsuit', 1, '2025-07-23 15:57:23.413954', '2025-07-23 15:57:23.413954') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 195.5, 'Blanditiis quia aut. Eius ab et. Quas voluptas nam.', 'M', 45, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Classic+One-Piece+Swimsuit', 1, '2025-07-23 15:57:23.419463', '2025-07-23 15:57:23.419463') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 62.77, 'Qui quia in. Autem perferendis debitis. Odio non vel.', 'L', 46, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Classic+One-Piece+Swimsuit', 1, '2025-07-23 15:57:23.423761', '2025-07-23 15:57:23.423761') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 100.99, 'Modi fugit aut. Amet sequi perferendis. Est aut dolor.', 'XL', 34, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Classic+One-Piece+Swimsuit', 1, '2025-07-23 15:57:23.427767', '2025-07-23 15:57:23.427767') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 37.93, 'Libero rerum accusantium. Corporis et ea. Numquam cum explicabo.', 'XS', 28, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Bikini+Set+-+Tropical+Print', 1, '2025-07-23 15:57:23.432625', '2025-07-23 15:57:23.432625') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 44.27, 'Repellat eius aut. Fugiat rerum ut. Quia laudantium placeat.', 'S', 37, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Bikini+Set+-+Tropical+Print', 1, '2025-07-23 15:57:23.437113', '2025-07-23 15:57:23.437113') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 64.33, 'Sapiente velit delectus. Unde non tempora. Consectetur minima temporibus.', 'M', 39, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Bikini+Set+-+Tropical+Print', 1, '2025-07-23 15:57:23.440769', '2025-07-23 15:57:23.440769') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 120.07, 'Mollitia fugiat laborum. Sequi in nostrum. Corporis et facere.', 'L', 30, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Bikini+Set+-+Tropical+Print', 1, '2025-07-23 15:57:23.446801', '2025-07-23 15:57:23.446801') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 81.75, 'Quo quia sed. Reprehenderit inventore est. Sint perspiciatis rerum.', 'S', 7, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=High-Waisted+Bikini+Bottom', 1, '2025-07-23 15:57:23.450850', '2025-07-23 15:57:23.450850') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 76.99, 'Non ut soluta. Qui in repudiandae. Vel ipsum quod.', 'M', 31, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=High-Waisted+Bikini+Bottom', 1, '2025-07-23 15:57:23.454979', '2025-07-23 15:57:23.454979') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 176.45, 'Est neque dolorem. Exercitationem voluptas dolores. Vel accusamus eos.', 'L', 14, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=High-Waisted+Bikini+Bottom', 1, '2025-07-23 15:57:23.459821', '2025-07-23 15:57:23.459821') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 67.34, 'Unde veniam sint. Labore numquam accusantium. Aliquam a possimus.', 'XL', 6, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=High-Waisted+Bikini+Bottom', 1, '2025-07-23 15:57:23.465859', '2025-07-23 15:57:23.465859') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 58.37, 'Aperiam aut quam. Minima nisi sed. Et exercitationem voluptas.', 'S', 23, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Sports+Swimsuit', 1, '2025-07-23 15:57:23.470340', '2025-07-23 15:57:23.470340') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (14.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 23.09, 'Distinctio enim doloribus. Odio qui reiciendis. Rerum quo autem.', 'M', 44, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Sports+Swimsuit', 1, '2025-07-23 15:57:23.476202', '2025-07-23 15:57:23.476202') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 25.82, 'In sed dolores. Nihil repellendus at. Dignissimos inventore aut.', 'L', 38, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Sports+Swimsuit', 1, '2025-07-23 15:57:23.494853', '2025-07-23 15:57:23.494853') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 181.7, 'Commodi ipsam labore. Sed quia maiores. Velit voluptatibus autem.', 'XL', 18, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Sports+Swimsuit', 1, '2025-07-23 15:57:23.497845', '2025-07-23 15:57:23.497845') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 69.96, 'Quo mollitia ad. Expedita voluptas delectus. Quis deserunt voluptatum.', 'XXL', 34, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Sports+Swimsuit', 1, '2025-07-23 15:57:23.500570', '2025-07-23 15:57:23.500570') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 75.02, 'Veritatis debitis soluta. Praesentium nostrum nulla. Vitae alias saepe.', 'M', 47, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Tankini+Set', 1, '2025-07-23 15:57:23.505131', '2025-07-23 15:57:23.505131') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 96.39, 'Ducimus qui harum. Molestiae rerum et. Quam ratione accusamus.', 'L', 42, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Tankini+Set', 1, '2025-07-23 15:57:23.509364', '2025-07-23 15:57:23.509364') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 110.91, 'Voluptas occaecati omnis. In sed molestiae. Itaque cupiditate nemo.', 'XL', 47, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Tankini+Set', 1, '2025-07-23 15:57:23.513051', '2025-07-23 15:57:23.513051') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 156.89, 'Cupiditate quia pariatur. Beatae laboriosam provident. Vero sed officia.', 'XXL', 10, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Tankini+Set', 1, '2025-07-23 15:57:23.516857', '2025-07-23 15:57:23.516857') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 158.21, 'Qui sunt aperiam. Ea velit quia. Quis hic molestiae.', 'S', 26, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Board+Shorts+-+Classic', 2, '2025-07-23 15:57:23.521282', '2025-07-23 15:57:23.521282') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 166.77, 'Voluptas ex reprehenderit. Est iure eos. Dolor magni est.', 'M', 21, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Board+Shorts+-+Classic', 2, '2025-07-23 15:57:23.525716', '2025-07-23 15:57:23.525716') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 124.84, 'Ipsum officia magni. Quidem perspiciatis tenetur. Amet non autem.', 'L', 21, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Board+Shorts+-+Classic', 2, '2025-07-23 15:57:23.529286', '2025-07-23 15:57:23.529286') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 63.79, 'Ea architecto maiores. Sequi perspiciatis accusamus. Ea nisi sed.', 'XL', 43, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Board+Shorts+-+Classic', 2, '2025-07-23 15:57:23.533401', '2025-07-23 15:57:23.533401') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 115.91, 'Quae rerum voluptatibus. Reprehenderit porro amet. Aut molestias esse.', 'XXL', 32, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Board+Shorts+-+Classic', 2, '2025-07-23 15:57:23.538151', '2025-07-23 15:57:23.538151') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 59.7, 'Ducimus sed porro. Alias possimus aliquid. Dolores cum illo.', 'S', 22, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 2, '2025-07-23 15:57:23.542302', '2025-07-23 15:57:23.542302') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 93.34, 'Similique aspernatur ratione. Ut dignissimos quo. Nemo tempore incidunt.', 'M', 35, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 2, '2025-07-23 15:57:23.545764', '2025-07-23 15:57:23.545764') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 131.07, 'Nihil est sapiente. Dolor excepturi velit. Praesentium sunt ratione.', 'L', 40, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 2, '2025-07-23 15:57:23.549990', '2025-07-23 15:57:23.549990') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 46.85, 'Quis inventore officia. Quia voluptas reprehenderit. Officiis quos quasi.', 'XL', 28, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 2, '2025-07-23 15:57:23.554232', '2025-07-23 15:57:23.554232') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 51.28, 'Quo nihil possimus. Eos sapiente qui. Molestiae vero natus.', 'S', 17, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Compression+Swim+Shorts', 2, '2025-07-23 15:57:23.564331', '2025-07-23 15:57:23.564331') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 78.59, 'Qui sapiente ut. Beatae labore minus. At cum porro.', 'M', 22, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Compression+Swim+Shorts', 2, '2025-07-23 15:57:23.568848', '2025-07-23 15:57:23.568848') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 188.07, 'Ad rerum sit. Alias recusandae sed. Id iusto quaerat.', 'L', 32, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Compression+Swim+Shorts', 2, '2025-07-23 15:57:23.572400', '2025-07-23 15:57:23.572400') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 33.23, 'Excepturi atque explicabo. Placeat ut corporis. Voluptas fuga totam.', 'XL', 13, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Compression+Swim+Shorts', 2, '2025-07-23 15:57:23.576084', '2025-07-23 15:57:23.576084') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 184.32, 'Molestiae voluptatem debitis. Dolorum repudiandae illo. Sit enim blanditiis.', 'S', 35, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Swim+Briefs+-+Competition', 2, '2025-07-23 15:57:23.581182', '2025-07-23 15:57:23.581182') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 197.49, 'Ipsum qui necessitatibus. Tenetur minus pariatur. Ut quia culpa.', 'M', 30, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Briefs+-+Competition', 2, '2025-07-23 15:57:23.585605', '2025-07-23 15:57:23.585605') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 138.35, 'Voluptate nihil quae. Veniam deleniti modi. Dicta voluptas non.', 'L', 19, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Swim+Briefs+-+Competition', 2, '2025-07-23 15:57:23.590110', '2025-07-23 15:57:23.590110') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 22.94, 'Eos consectetur aut. Voluptatibus nemo magnam. Doloremque porro expedita.', 'XL', 21, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Swim+Briefs+-+Competition', 2, '2025-07-23 15:57:23.594291', '2025-07-23 15:57:23.594291') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 102.8, 'In repellendus quos. Itaque eos eius. Veritatis debitis quaerat.', '2T', 5, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Kids+One-Piece+-+Unicorn', 3, '2025-07-23 15:57:23.598770', '2025-07-23 15:57:23.598770') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 83.98, 'Sint dicta itaque. Dolores aut illum. Laudantium quo veritatis.', '3T', 25, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Kids+One-Piece+-+Unicorn', 3, '2025-07-23 15:57:23.603191', '2025-07-23 15:57:23.603191') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 66.21, 'Commodi ut dolores. Sint omnis quo. Eos rerum ratione.', '4T', 33, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Kids+One-Piece+-+Unicorn', 3, '2025-07-23 15:57:23.606918', '2025-07-23 15:57:23.606918') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (10.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 117.98, 'Repudiandae odio aut. Sunt voluptas corrupti. Quisquam unde totam.', '5T', 5, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Kids+One-Piece+-+Unicorn', 3, '2025-07-23 15:57:23.612161', '2025-07-23 15:57:23.612161') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 199.52, 'Alias sed assumenda. Quos eum sit. Sapiente voluptate a.', '6', 46, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Kids+One-Piece+-+Unicorn', 3, '2025-07-23 15:57:23.627493', '2025-07-23 15:57:23.627493') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 131.26, 'Voluptatum ducimus unde. Nesciunt maiores cumque. Ab error autem.', '2T', 44, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.631205', '2025-07-23 15:57:23.631205') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 106.48, 'Id ut et. Dolore commodi maxime. Quas voluptate animi.', '3T', 23, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.634223', '2025-07-23 15:57:23.634223') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (2.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 29.87, 'Veritatis sed ullam. Sit laboriosam laborum. Quibusdam vitae natus.', '4T', 11, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.638306', '2025-07-23 15:57:23.638306') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 72.02, 'Est aut deleniti. Nisi quidem saepe. Facilis placeat modi.', '5T', 30, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.644154', '2025-07-23 15:57:23.644154') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 132.83, 'Neque minus explicabo. Officiis adipisci nam. Enim ea iste.', '6', 47, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.647921', '2025-07-23 15:57:23.647921') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.7ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 75.83, 'Quae nam qui. Non sit et. Maxime et unde.', '7', 49, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.651047', '2025-07-23 15:57:23.651047') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 139.88, 'Occaecati rerum velit. Et excepturi magni. Quidem quia dolorem.', '8', 45, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 3, '2025-07-23 15:57:23.656960', '2025-07-23 15:57:23.656960') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 167.07, 'Vero debitis magni. Temporibus hic omnis. Omnis quidem blanditiis.', '3T', 23, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.661425', '2025-07-23 15:57:23.661425') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 161.63, 'Ipsa architecto sunt. Rerum qui accusamus. Molestiae illum laborum.', '4T', 33, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.664933', '2025-07-23 15:57:23.664933') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 37.26, 'Voluptates nihil architecto. Praesentium voluptatem quia. Numquam tempora sequi.', '5T', 38, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.670700', '2025-07-23 15:57:23.670700') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 189.68, 'Delectus et aut. Esse ab molestiae. Non consequuntur modi.', '6', 12, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.675834', '2025-07-23 15:57:23.675834') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.7ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 26.41, 'Rerum accusantium dolorem. Id recusandae rem. Aliquam alias qui.', '7', 49, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.679417', '2025-07-23 15:57:23.679417') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 182.23, 'Est quia itaque. Itaque qui voluptatem. Temporibus doloremque quod.', '8', 12, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 3, '2025-07-23 15:57:23.682777', '2025-07-23 15:57:23.682777') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 187.32, 'Molestiae quam iusto. Non dolorum ducimus. Ipsa harum aut.', '2T', 10, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.688196', '2025-07-23 15:57:23.688196') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 151.52, 'Temporibus exercitationem alias. Dignissimos voluptatem ad. Qui totam id.', '3T', 32, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.692313', '2025-07-23 15:57:23.692313') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 69.8, 'Deserunt sunt dolores. Adipisci voluptas nihil. Blanditiis sed et.', '4T', 11, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.699823', '2025-07-23 15:57:23.699823') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 37.49, 'Voluptatem enim magni. Adipisci omnis in. Dolores facere enim.', '5T', 23, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.704533', '2025-07-23 15:57:23.704533') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 74.18, 'Nesciunt molestiae ratione. Dolorum voluptates delectus. Dolorum nam omnis.', '6', 35, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.709101', '2025-07-23 15:57:23.709101') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 155.19, 'Impedit ab voluptas. Cumque vitae et. Veniam necessitatibus porro.', '7', 6, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 3, '2025-07-23 15:57:23.712340', '2025-07-23 15:57:23.712340') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Goggles - Professional', 64.51, 'Est veniam laboriosam. Maxime odit asperiores. Voluptate nihil voluptas.', 'One Size', 24, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Swim+Goggles+-+Professional', 4, '2025-07-23 15:57:23.717304', '2025-07-23 15:57:23.717304') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Beach Towel - Microfiber', 102.34, 'Aperiam velit debitis. Eos sit et. Repudiandae ex vero.', 'Large', 11, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Beach+Towel+-+Microfiber', 4, '2025-07-23 15:57:23.720898', '2025-07-23 15:57:23.720898') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Cap - Silicone', 173.11, 'Qui enim aliquid. Voluptas ea et. Et facere nihil.', 'One Size', 46, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Cap+-+Silicone', 4, '2025-07-23 15:57:23.723935', '2025-07-23 15:57:23.723935') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Waterproof Phone Case', 84.48, 'Architecto dignissimos accusantium. Perferendis dolore sunt. In ea accusantium.', 'Universal', 33, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Waterproof+Phone+Case', 4, '2025-07-23 15:57:23.728102', '2025-07-23 15:57:23.728102') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.1ms)[0m  [1m[34mSELECT "orders".* FROM "orders" /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (6.7ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.2ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.4ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.2ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.2ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (2.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 5 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 5 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.2ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 6 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 6 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 7 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 7 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.6ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 8 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 8 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (10.5ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 9 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 9 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 10 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 10 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 11 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.2ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 11 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.3ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 12 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.3ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 12 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 13 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 13 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 14 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 14 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.4ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 15 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 15 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 16 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 16 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.4ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 17 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 17 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (2.6ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 18 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 18 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (2.4ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 19 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 19 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (6.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 20 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.5ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 20 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 21 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 21 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 22 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 22 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 23 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 23 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 24 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 24 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.3ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 25 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 25 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 26 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 26 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 27 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 27 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 28 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 28 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 29 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 29 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 30 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 30 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 31 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 31 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 32 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 32 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 33 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 33 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.3ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 34 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 34 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 35 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.3ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 35 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 36 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 36 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 37 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (1.4ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 37 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 38 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 38 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.2ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 39 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 39 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 40 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 40 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 41 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 41 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 42 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 42 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 43 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 43 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 44 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 44 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.3ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 45 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 45 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 46 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 46 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 47 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 47 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 48 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 48 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 49 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 49 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 50 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.4ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 50 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 51 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 51 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 52 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 52 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 53 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 53 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 54 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 54 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.1ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 55 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.3ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 55 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 56 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 56 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 57 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 57 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.6ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 58 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 58 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 59 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 59 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.9ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 60 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 60 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 61 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 61 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 62 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 62 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 63 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 63 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (1.0ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 64 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 64 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 65 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.1ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 65 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT "order_items".* FROM "order_items" WHERE "order_items"."product_id" = 66 /*application='RailsProject'*/[0m
+  [1m[36mProduct Destroy (0.0ms)[0m  [1m[31mDELETE FROM "products" WHERE "products"."id" = 66 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (1.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Destroy (0.1ms)[0m  [1m[31mDELETE FROM "categories" WHERE "categories"."id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (1.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mCategory Destroy (0.0ms)[0m  [1m[31mDELETE FROM "categories" WHERE "categories"."id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mCategory Destroy (0.0ms)[0m  [1m[31mDELETE FROM "categories" WHERE "categories"."id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mCategory Destroy (0.0ms)[0m  [1m[31mDELETE FROM "categories" WHERE "categories"."id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.0ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 1 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (1.1ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.1ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 2 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.9ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 3 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.8ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 4 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.8ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 5 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 5 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.8ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 6 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 6 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.9ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 7 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.1ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 7 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.8ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 8 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 8 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (0.8ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 9 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.1ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 9 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Load (1.5ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."user_id" = 10 /*application='RailsProject'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 10 /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Women''s Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.2ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Women''s Swimwear', '2025-07-23 15:57:45.809550', '2025-07-23 15:57:45.809550') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Men''s Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Men''s Swimwear', '2025-07-23 15:57:45.815126', '2025-07-23 15:57:45.815126') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Kids'' Swimwear' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Kids'' Swimwear', '2025-07-23 15:57:45.819795', '2025-07-23 15:57:45.819795') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Swimwear Accessories' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "created_at", "updated_at") VALUES ('Swimwear Accessories', '2025-07-23 15:57:45.825695', '2025-07-23 15:57:45.825695') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'rubin@kris.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Santana Sawayn', 'rubin@kris.example', '$2a$12$o5aYmZSOVRVHfh15VXzKeegnQ1lpRy/jq15Ap/u3h4iG8B63hDsKG', NULL, NULL, NULL, '2025-07-23 15:57:46.202155', '2025-07-23 15:57:46.202155') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'mariana@kunze.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Shoshana Price', 'mariana@kunze.test', '$2a$12$pMCAfx2Z5SlG36ngNqhDKOReQ4uORA2XMEjfbg9uDaf9J8.xMqeIO', NULL, NULL, NULL, '2025-07-23 15:57:46.424603', '2025-07-23 15:57:46.424603') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'hollie.little@koch-kris.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Landon Sauer', 'hollie.little@koch-kris.test', '$2a$12$Rx6qLkAcxBPIK2qhnbalnOdbFDPmmQZ7YdmgpyYJKEVVth.UNA48q', NULL, NULL, NULL, '2025-07-23 15:57:46.642170', '2025-07-23 15:57:46.642170') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'izola_deckow@lehner.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Tory Fritsch', 'izola_deckow@lehner.test', '$2a$12$y1Jqyztin4msS1JHUVbwi.uae0bzJUDIRUIvKFHKMnemfkC5cgo8O', NULL, NULL, NULL, '2025-07-23 15:57:46.860927', '2025-07-23 15:57:46.860927') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'arlen@oreilly-murazik.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Brent Hackett', 'arlen@oreilly-murazik.example', '$2a$12$q83sbXss/qjMxlsJMs93Z.ypz/OfBxZ3YP4b207uXL8pWyD6hh6Lq', NULL, NULL, NULL, '2025-07-23 15:57:47.078822', '2025-07-23 15:57:47.078822') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'charleen.heathcote@heidenreich-predovic.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Chan Jacobs IV', 'charleen.heathcote@heidenreich-predovic.example', '$2a$12$W1dzqp9lfjVyGe8p0rM.GOhj9FyxEkbWaFxMlJbnWmwe7vAdFPXaq', NULL, NULL, NULL, '2025-07-23 15:57:47.310751', '2025-07-23 15:57:47.310751') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'lavinia@kirlin.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Mr. Cornell Rath', 'lavinia@kirlin.test', '$2a$12$Wb2CkB9KjyKxxlUqNi4du.VETwIAxPmeTrk9L1wG.aUkMIDPlyHEW', NULL, NULL, NULL, '2025-07-23 15:57:47.550949', '2025-07-23 15:57:47.550949') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'simon@aufderhar.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Lucie Goldner CPA', 'simon@aufderhar.test', '$2a$12$lrg.gob4JHH2QWW4vzqtaOYp9oxnf3lhm9h67WR1v0l4fXch3VQ5W', NULL, NULL, NULL, '2025-07-23 15:57:47.771986', '2025-07-23 15:57:47.771986') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'rachael@sauer.example' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Samual Schowalter', 'rachael@sauer.example', '$2a$12$sxOj7KlvPdN2EGoguJpx.uPqFiC6mnmj3r.GiPA0y3NXc8.RjiGKa', NULL, NULL, NULL, '2025-07-23 15:57:48.011993', '2025-07-23 15:57:48.011993') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'donnette@schultz-brown.test' LIMIT 1 /*application='RailsProject'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at") VALUES ('Jayson Mitchell', 'donnette@schultz-brown.test', '$2a$12$Lr//wNOZ6N/BM4CH6NLkYePCIDqj0uXQp.adQ43MlAu1zpETJpf8W', NULL, NULL, NULL, '2025-07-23 15:57:48.241817', '2025-07-23 15:57:48.241817') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 63.36, 'Iure est aut. Enim eaque maxime. Eum et consequatur.', 'S', 50, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Classic+One-Piece+Swimsuit', 5, '2025-07-23 15:57:48.246760', '2025-07-23 15:57:48.246760') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 55.64, 'Aliquid esse ipsum. Dolor consectetur quo. Qui atque dignissimos.', 'M', 26, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Classic+One-Piece+Swimsuit', 5, '2025-07-23 15:57:48.250055', '2025-07-23 15:57:48.250055') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 130.5, 'Sed dolorem in. Vel consequuntur iste. Tempora architecto minima.', 'L', 19, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Classic+One-Piece+Swimsuit', 5, '2025-07-23 15:57:48.253780', '2025-07-23 15:57:48.253780') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Classic One-Piece Swimsuit', 140.74, 'Vero incidunt eos. Eum sed vel. Ratione temporibus dicta.', 'XL', 35, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Classic+One-Piece+Swimsuit', 5, '2025-07-23 15:57:48.258942', '2025-07-23 15:57:48.258942') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 69.72, 'Minima officia necessitatibus. Consectetur ratione qui. Nihil corrupti dolor.', 'XS', 37, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Bikini+Set+-+Tropical+Print', 5, '2025-07-23 15:57:48.262945', '2025-07-23 15:57:48.262945') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 64.53, 'Aut sit architecto. Dolorum praesentium porro. Commodi esse consequatur.', 'S', 5, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Bikini+Set+-+Tropical+Print', 5, '2025-07-23 15:57:48.267477', '2025-07-23 15:57:48.267477') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 71.6, 'Quidem neque incidunt. Expedita et dignissimos. Quia consequatur omnis.', 'M', 39, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Bikini+Set+-+Tropical+Print', 5, '2025-07-23 15:57:48.273257', '2025-07-23 15:57:48.273257') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Bikini Set - Tropical Print', 111.45, 'Sint sunt cum. Autem sint adipisci. Magni illo similique.', 'L', 33, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Bikini+Set+-+Tropical+Print', 5, '2025-07-23 15:57:48.277321', '2025-07-23 15:57:48.277321') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 133.22, 'Nisi ad officiis. At harum ipsa. Consequatur eos ipsam.', 'S', 25, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=High-Waisted+Bikini+Bottom', 5, '2025-07-23 15:57:48.281048', '2025-07-23 15:57:48.281048') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 95.01, 'Vitae dolorem omnis. Ut quia eveniet. Iusto error amet.', 'M', 38, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=High-Waisted+Bikini+Bottom', 5, '2025-07-23 15:57:48.285444', '2025-07-23 15:57:48.285444') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 31.8, 'Consequatur quia fuga. Recusandae dolor enim. Magnam magni voluptas.', 'L', 35, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=High-Waisted+Bikini+Bottom', 5, '2025-07-23 15:57:48.290584', '2025-07-23 15:57:48.290584') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('High-Waisted Bikini Bottom', 103.77, 'Occaecati ut quo. Voluptatem tenetur nesciunt. Natus minima non.', 'XL', 28, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=High-Waisted+Bikini+Bottom', 5, '2025-07-23 15:57:48.294214', '2025-07-23 15:57:48.294214') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 124.65, 'Enim tempora harum. Et non accusamus. Accusantium eum aut.', 'S', 31, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Sports+Swimsuit', 5, '2025-07-23 15:57:48.297708', '2025-07-23 15:57:48.297708') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (9.7ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 33.21, 'Deserunt eligendi ex. Autem quidem sit. Qui aliquid est.', 'M', 37, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Sports+Swimsuit', 5, '2025-07-23 15:57:48.304714', '2025-07-23 15:57:48.304714') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 114.93, 'Dolor et omnis. Ut molestiae est. Ipsa hic ea.', 'L', 15, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Sports+Swimsuit', 5, '2025-07-23 15:57:48.319671', '2025-07-23 15:57:48.319671') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 179.6, 'Ipsum est eligendi. Error voluptas velit. Consequuntur qui et.', 'XL', 20, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Sports+Swimsuit', 5, '2025-07-23 15:57:48.324080', '2025-07-23 15:57:48.324080') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Sports Swimsuit', 171.84, 'Quod dignissimos illum. Odio non aliquid. Odio non est.', 'XXL', 46, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Sports+Swimsuit', 5, '2025-07-23 15:57:48.327599', '2025-07-23 15:57:48.327599') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 119.53, 'Quidem ut quos. Et corporis tempora. Nobis tempore quia.', 'M', 15, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Tankini+Set', 5, '2025-07-23 15:57:48.332506', '2025-07-23 15:57:48.332506') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 75.77, 'Enim laborum blanditiis. Voluptatibus debitis perferendis. Totam est reiciendis.', 'L', 30, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Tankini+Set', 5, '2025-07-23 15:57:48.336959', '2025-07-23 15:57:48.336959') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 72.17, 'Ad ipsam dolor. Nihil asperiores similique. Eos ipsum dolores.', 'XL', 32, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Tankini+Set', 5, '2025-07-23 15:57:48.342991', '2025-07-23 15:57:48.342991') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Tankini Set', 78.33, 'Totam voluptas asperiores. Aut provident velit. Eaque quia vel.', 'XXL', 8, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Tankini+Set', 5, '2025-07-23 15:57:48.347442', '2025-07-23 15:57:48.347442') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (5.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 184.54, 'Voluptatem officia rerum. Quia in odit. Officiis et consectetur.', 'S', 20, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Board+Shorts+-+Classic', 6, '2025-07-23 15:57:48.353842', '2025-07-23 15:57:48.353842') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (2.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 35.4, 'Rerum eos nisi. Ut deserunt libero. Et necessitatibus id.', 'M', 46, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Board+Shorts+-+Classic', 6, '2025-07-23 15:57:48.373094', '2025-07-23 15:57:48.373094') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (13.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 34.8, 'Odio quas id. Quo et ut. Est qui facere.', 'L', 19, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Board+Shorts+-+Classic', 6, '2025-07-23 15:57:48.383340', '2025-07-23 15:57:48.383340') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 27.41, 'Saepe excepturi culpa. Est voluptatem voluptatem. Sed ducimus ut.', 'XL', 36, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Board+Shorts+-+Classic', 6, '2025-07-23 15:57:48.411243', '2025-07-23 15:57:48.411243') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Board Shorts - Classic', 102.42, 'Commodi nemo est. Ratione sint occaecati. Et aut beatae.', 'XXL', 35, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Board+Shorts+-+Classic', 6, '2025-07-23 15:57:48.415688', '2025-07-23 15:57:48.415688') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 128.07, 'Tempore quibusdam vero. Ea rerum quo. Optio expedita provident.', 'S', 7, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 6, '2025-07-23 15:57:48.421250', '2025-07-23 15:57:48.421250') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 184.29, 'Ut tempore eum. Explicabo molestiae ullam. Qui excepturi laborum.', 'M', 27, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 6, '2025-07-23 15:57:48.425210', '2025-07-23 15:57:48.425210') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.4ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 25.37, 'Enim explicabo dolores. Odio esse nisi. Unde impedit perferendis.', 'L', 6, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 6, '2025-07-23 15:57:48.431817', '2025-07-23 15:57:48.431817') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Trunks - Quick Dry', 55.42, 'Odit qui labore. Ea facilis unde. Rerum facilis soluta.', 'XL', 37, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Swim+Trunks+-+Quick+Dry', 6, '2025-07-23 15:57:48.436818', '2025-07-23 15:57:48.436818') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 194.76, 'Voluptatem maiores laboriosam. Ut nulla saepe. Nobis modi vitae.', 'S', 16, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Compression+Swim+Shorts', 6, '2025-07-23 15:57:48.441576', '2025-07-23 15:57:48.441576') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 39.59, 'Fuga repellat maiores. Eveniet blanditiis optio. Consequatur odit sapiente.', 'M', 44, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Compression+Swim+Shorts', 6, '2025-07-23 15:57:48.444971', '2025-07-23 15:57:48.444971') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 72.6, 'Dolorem odit recusandae. Ad fugit rerum. Culpa error nihil.', 'L', 17, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Compression+Swim+Shorts', 6, '2025-07-23 15:57:48.450696', '2025-07-23 15:57:48.450696') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Compression Swim Shorts', 132.28, 'Dolore hic minima. Id perferendis cumque. Non et nemo.', 'XL', 46, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Compression+Swim+Shorts', 6, '2025-07-23 15:57:48.454781', '2025-07-23 15:57:48.454781') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 19.21, 'Aut ut quia. Mollitia architecto ut. Exercitationem aut inventore.', 'S', 11, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Swim+Briefs+-+Competition', 6, '2025-07-23 15:57:48.458713', '2025-07-23 15:57:48.458713') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 52.2, 'Quis voluptates eum. Ad dolor vel. Qui corrupti deserunt.', 'M', 38, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Swim+Briefs+-+Competition', 6, '2025-07-23 15:57:48.462857', '2025-07-23 15:57:48.462857') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 29.48, 'Magni nesciunt velit. Aut non reiciendis. Fugit dolorem quam.', 'L', 22, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Briefs+-+Competition', 6, '2025-07-23 15:57:48.468973', '2025-07-23 15:57:48.468973') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Briefs - Competition', 150.57, 'Reprehenderit ut eveniet. Delectus illo voluptas. Similique nisi hic.', 'XL', 7, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Briefs+-+Competition', 6, '2025-07-23 15:57:48.472529', '2025-07-23 15:57:48.472529') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 175.43, 'Minus occaecati et. Laboriosam consectetur numquam. Magnam optio sit.', '2T', 8, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Kids+One-Piece+-+Unicorn', 7, '2025-07-23 15:57:48.482233', '2025-07-23 15:57:48.482233') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 160.16, 'Facere hic temporibus. Qui non sit. Nam ut velit.', '3T', 47, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Kids+One-Piece+-+Unicorn', 7, '2025-07-23 15:57:48.487292', '2025-07-23 15:57:48.487292') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 113.16, 'Aliquid ab non. Eum id sed. Eligendi provident sunt.', '4T', 7, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Kids+One-Piece+-+Unicorn', 7, '2025-07-23 15:57:48.491686', '2025-07-23 15:57:48.491686') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 147.73, 'Quidem possimus qui. Fugiat quia illum. Earum voluptatum veniam.', '5T', 24, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Kids+One-Piece+-+Unicorn', 7, '2025-07-23 15:57:48.497878', '2025-07-23 15:57:48.497878') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Kids One-Piece - Unicorn', 50.33, 'Omnis molestias et. Est quis voluptate. Eaque et eum.', '6', 12, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Kids+One-Piece+-+Unicorn', 7, '2025-07-23 15:57:48.502376', '2025-07-23 15:57:48.502376') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 40.04, 'Corrupti consectetur error. Earum suscipit mollitia. Consectetur qui laboriosam.', '2T', 36, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.506177', '2025-07-23 15:57:48.506177') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 199.91, 'Quia praesentium porro. Et sapiente explicabo. Voluptatem harum magnam.', '3T', 17, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.510110', '2025-07-23 15:57:48.510110') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 185.91, 'Est qui magni. Quos et rem. Maxime id consequatur.', '4T', 7, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.515829', '2025-07-23 15:57:48.515829') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 78.23, 'Amet magnam voluptatem. Doloribus qui magnam. A voluptatibus voluptas.', '5T', 31, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.520412', '2025-07-23 15:57:48.520412') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 127.89, 'Doloremque praesentium pariatur. Ducimus occaecati placeat. Ut aut animi.', '6', 45, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.524759', '2025-07-23 15:57:48.524759') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.5ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 24.13, 'Iusto non quaerat. Repudiandae aliquam cumque. Consequatur laudantium rerum.', '7', 26, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.530893', '2025-07-23 15:57:48.530893') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Boys Swim Shorts - Shark Print', 23.92, 'Aspernatur necessitatibus officiis. Molestiae dolorum voluptatem. Rem nulla alias.', '8', 26, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Boys+Swim+Shorts+-+Shark+Print', 7, '2025-07-23 15:57:48.536301', '2025-07-23 15:57:48.536301') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 47.0, 'Vel id dolorum. Nulla voluptatem voluptas. Corporis qui assumenda.', '3T', 40, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.540021', '2025-07-23 15:57:48.540021') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (4.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 123.68, 'Et dolorum qui. Dignissimos dolorum aliquam. Esse quibusdam quis.', '4T', 50, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.544606', '2025-07-23 15:57:48.544606') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 151.64, 'Ipsum quod iusto. Minima enim labore. Ea et magni.', '5T', 21, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.552475', '2025-07-23 15:57:48.552475') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.9ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 31.24, 'Maiores nulla repudiandae. Non voluptatum quisquam. Maxime dolor saepe.', '6', 15, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.556485', '2025-07-23 15:57:48.556485') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 40.1, 'Et officia eveniet. Pariatur et corrupti. Iure voluptatem molestiae.', '7', 44, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.563599', '2025-07-23 15:57:48.563599') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (0.8ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Girls Bikini Set - Rainbow', 105.66, 'Placeat eos nemo. Dolore explicabo illo. Id necessitatibus architecto.', '8', 24, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Girls+Bikini+Set+-+Rainbow', 7, '2025-07-23 15:57:48.568555', '2025-07-23 15:57:48.568555') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 118.7, 'Nobis qui nulla. Aut et quos. Molestiae quis vel.', '2T', 49, 'https://via.placeholder.com/300x400/45B7D1/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.571909', '2025-07-23 15:57:48.571909') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (2.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 57.67, 'Unde aut saepe. Ducimus id cum. Quidem ut quia.', '3T', 33, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.578077', '2025-07-23 15:57:48.578077') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 149.46, 'Et repellat non. Quisquam consequuntur similique. Magnam voluptas aut.', '4T', 22, 'https://via.placeholder.com/300x400/FF6B6B/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.584242', '2025-07-23 15:57:48.584242') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 59.69, 'Sed illum quas. Vel quia tempore. Ut et saepe.', '5T', 34, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.588592', '2025-07-23 15:57:48.588592') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 158.94, 'Rerum quisquam dolore. Consequatur sit quo. Molestiae perferendis reiciendis.', '6', 50, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.593630', '2025-07-23 15:57:48.593630') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.0ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Rash Guard Set - Ocean Theme', 95.93, 'Voluptas rerum ut. Aperiam enim ullam. Quasi expedita sed.', '7', 35, 'https://via.placeholder.com/300x400/96CEB4/FFFFFF?text=Rash+Guard+Set+-+Ocean+Theme', 7, '2025-07-23 15:57:48.598523', '2025-07-23 15:57:48.598523') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Goggles - Professional', 183.95, 'Et nihil dignissimos. Eum labore distinctio. Et expedita exercitationem.', 'One Size', 43, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Swim+Goggles+-+Professional', 8, '2025-07-23 15:57:48.602382', '2025-07-23 15:57:48.602382') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.6ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Beach Towel - Microfiber', 51.16, 'Perspiciatis quod aut. Et labore odit. Vero velit quas.', 'Large', 50, 'https://via.placeholder.com/300x400/4ECDC4/FFFFFF?text=Beach+Towel+-+Microfiber', 8, '2025-07-23 15:57:48.607290', '2025-07-23 15:57:48.607290') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Swim Cap - Silicone', 55.15, 'Veniam consequatur vitae. Soluta eos enim. Velit sit quod.', 'One Size', 49, 'https://via.placeholder.com/300x400/FFEAA7/FFFFFF?text=Swim+Cap+-+Silicone', 8, '2025-07-23 15:57:48.612906', '2025-07-23 15:57:48.612906') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mProduct Create (1.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "price", "description", "size", "stock", "image_url", "category_id", "created_at", "updated_at") VALUES ('Waterproof Phone Case', 18.03, 'Repudiandae sed itaque. Repellat sapiente similique. Sed ducimus ut.', 'Universal', 33, 'https://via.placeholder.com/300x400/DDA0DD/FFFFFF?text=Waterproof+Phone+Case', 8, '2025-07-23 15:57:48.619792', '2025-07-23 15:57:48.619792') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Create (1.3ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "total_price", "status", "created_at", "updated_at") VALUES (16, 71.6, 'pending', '2025-07-23 15:57:48.629753', '2025-07-23 15:57:48.629753') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.0ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (1, 73, 1, 71.6, '2025-07-23 15:57:48.637026', '2025-07-23 15:57:48.637026') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Create (1.6ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "total_price", "status", "created_at", "updated_at") VALUES (17, 719.02, 'pending', '2025-07-23 15:57:48.640717', '2025-07-23 15:57:48.640717') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.8ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (2, 124, 1, 57.67, '2025-07-23 15:57:48.646137', '2025-07-23 15:57:48.646137') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.3ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (2, 131, 3, 55.15, '2025-07-23 15:57:48.651117', '2025-07-23 15:57:48.651117') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (0.9ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (2, 69, 3, 130.5, '2025-07-23 15:57:48.654505', '2025-07-23 15:57:48.654505') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.3ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (2, 90, 3, 34.8, '2025-07-23 15:57:48.657667', '2025-07-23 15:57:48.657667') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Create (0.9ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "total_price", "status", "created_at", "updated_at") VALUES (19, 287.79, 'processing', '2025-07-23 15:57:48.661647', '2025-07-23 15:57:48.661647') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (0.8ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (3, 128, 3, 95.93, '2025-07-23 15:57:48.664495', '2025-07-23 15:57:48.664495') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Create (0.8ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "total_price", "status", "created_at", "updated_at") VALUES (15, 62.48, 'processing', '2025-07-23 15:57:48.666961', '2025-07-23 15:57:48.666961') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.2ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (4, 120, 2, 31.24, '2025-07-23 15:57:48.669830', '2025-07-23 15:57:48.669830') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrder Create (1.5ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "total_price", "status", "created_at", "updated_at") VALUES (18, 215.8, 'delivered', '2025-07-23 15:57:48.674194', '2025-07-23 15:57:48.674194') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.0ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (5, 73, 2, 71.6, '2025-07-23 15:57:48.680965', '2025-07-23 15:57:48.680965') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Create (1.0ms)[0m  [1m[32mINSERT INTO "order_items" ("order_id", "product_id", "quantity", "price", "created_at", "updated_at") VALUES (5, 99, 1, 72.6, '2025-07-23 15:57:48.684444', '2025-07-23 15:57:48.684444') RETURNING "id" /*application='RailsProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RailsProject'*/[0m
+  [1m[36mCategory Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "categories" /*application='RailsProject'*/[0m
+  [1m[36mUser Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='RailsProject'*/[0m
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" /*application='RailsProject'*/[0m
+  [1m[36mOrder Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "orders" /*application='RailsProject'*/[0m
+  [1m[36mOrderItem Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "order_items" /*application='RailsProject'*/[0m
+  [1m[36mCACHE Category Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "categories"[0m
+  [1m[36mCACHE User Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mCACHE Product Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "products"[0m
+  [1m[36mCACHE Order Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "orders"[0m
+  [1m[36mCACHE OrderItem Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "order_items"[0m

@@ -1,11 +1,23 @@
 Rails.application.routes.draw do
-  get "categories/index"
-  get "categories/show"
-  get "products/index"
-  get "products/show"
-  get "home/index"
-  get "home/about"
   devise_for :users
+  
+  # Root route
+  root "home#index"
+  
+  # Home routes
+  get "about", to: "home#about"
+  
+  # Resource routes
+  resources :categories, only: [:index, :show] do 
+    resources :products, only: [:index]
+  end
+  
+  resources :products, only: [:index, :show] do
+    collection do
+      get :search
+    end
+  end
+  
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -15,7 +27,4 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

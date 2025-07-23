@@ -24,8 +24,6 @@ gem "jbuilder"
 gem "devise"
 
 # UI and styling
-gem "bootstrap", "~> 5.2"
-gem "sassc-rails"
 gem "jquery-rails"
 
 # Pagination

@@ -1,5 +1,6 @@
 class ProductsController < ApplicationController
   before_action :set_product, only: [:show]
+  # No authentication required for browsing products
   
   def index
     @products = Product.includes(:category)

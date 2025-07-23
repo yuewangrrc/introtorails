@@ -1,5 +1,6 @@
 class CategoriesController < ApplicationController
   before_action :set_category, only: [:show]
+  # No authentication required for browsing categories
   
   def index
     @categories = Category.all
